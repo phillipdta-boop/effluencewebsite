@@ -477,3 +477,58 @@ main > section[data-screen-label] { animation: pageIn 420ms var(--ease-out) both
   .photo-wide { aspect-ratio: 4 / 3; margin-bottom: var(--s7); }
   .photo-strip { aspect-ratio: 3 / 1; }
 }
+
+/* ---------- Scroll motion: CSS scroll-driven animations ----------
+   Tied directly to scroll position, no script. Browsers without support, and anyone
+   who asks for reduced motion, get the static page. Nothing ever starts invisible. */
+@property --sp { syntax: '<number>'; inherits: true; initial-value: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+
+    /* 4. Gentle entrances: blocks rise a few pixels into place as they enter. */
+    @keyframes rvIn { from { transform: translateY(26px); opacity: 0.55; } to { transform: none; opacity: 1; } }
+    .section-head, .statement, .media-grid > .stack, .grid-2 > .stack, .item, .tier, .price-row,
+    .cap-group, .case, .steps > div, .doc, .diagram, .photo, .callout, .ticks > li,
+    .band-points > li, .band-cta > .stack, .band-inner > .stack, .faq, .read-list > li {
+      animation: rvIn linear both; animation-timeline: view(); animation-range: entry 0% entry 85%;
+    }
+    /* a light stagger across rows of cards */
+    .items > :nth-child(3n+2), .tiers > :nth-child(2), .steps > :nth-child(2), .cap-group:nth-child(2) { animation-range: entry 8% entry 95%; }
+    .items > :nth-child(3n), .tiers > :nth-child(3), .steps > :nth-child(3), .cap-group:nth-child(3) { animation-range: entry 16% cover 22%; }
+    .cap-group:nth-child(4) { animation-range: entry 24% cover 26%; }
+
+    /* 2. Offer path: each step's rule fills in turn as the path scrolls through view. */
+    @keyframes pathFill { from { --sp: 0; } to { --sp: 1; } }
+    @keyframes pathDot { from { background-color: var(--surface); } 8%, to { background-color: var(--teal); } }
+    .path { view-timeline-name: --path; }
+    .path-step { animation: pathFill linear both; animation-timeline: --path; }
+    .path-step::before { background: linear-gradient(to right, var(--teal) calc(var(--sp) * 100%), var(--line-strong) 0); }
+    .path-step::after { z-index: 1; animation: pathDot linear both; animation-timeline: --path; }
+    .path-step:nth-child(1), .path-step:nth-child(1)::after { animation-range: cover 4% cover 14%; }
+    .path-step:nth-child(2), .path-step:nth-child(2)::after { animation-range: cover 14% cover 24%; }
+    .path-step:nth-child(3), .path-step:nth-child(3)::after { animation-range: cover 24% cover 34%; }
+    .path-step:nth-child(4), .path-step:nth-child(4)::after { animation-range: cover 34% cover 44%; }
+
+    /* 1. Flow lines in the navy bands drift sideways with scroll, like a current. */
+    @keyframes flowShift {
+      from { transform: translate3d(80px, -14px, 0) scale(1.14); }
+      to   { transform: translate3d(-80px, 14px, 0) scale(1.14); }
+    }
+    .band .flow-lines { animation: flowShift linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+
+    /* 3. Illustrations build: diagram connectors draw, report and log rows settle in turn. */
+    .diagram { view-timeline-name: --dm; }
+    @keyframes dmDraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+    @keyframes dmLeaf { from { opacity: 0.35; } to { opacity: 1; } }
+    .dm-links path { stroke-dasharray: 1; animation: dmDraw linear both; animation-timeline: --dm; animation-range: entry 15% entry 100%; }
+    .dm-leaf { animation: dmLeaf linear both; animation-timeline: --dm; animation-range: entry 70% cover 45%; }
+    .doc { view-timeline-name: --doc; }
+    @keyframes rowIn { from { transform: translateY(14px); opacity: 0.3; } to { transform: none; opacity: 1; } }
+    .doc-findings li { animation: rowIn linear both; animation-timeline: --doc; }
+    .doc-findings li:nth-child(1) { animation-range: entry 40% cover 32%; }
+    .doc-findings li:nth-child(2) { animation-range: entry 55% cover 37%; }
+    .doc-findings li:nth-child(3) { animation-range: entry 70% cover 42%; }
+    .doc-findings li:nth-child(4) { animation-range: entry 85% cover 47%; }
+  }
+}
