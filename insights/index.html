@@ -91,7 +91,7 @@
               <h1>Find out what's wrong with your Salesforce before you spend more on it.</h1>
               <p class="lede">Effluence audits, builds and supports Salesforce for advice, wealth and insurance practices. Most engagements start with Sounding: a paid, 1–2 week org audit that ends in a prioritised findings report.</p>
               <div class="actions">
-                <a class="btn btn-primary" href="/contact/?topic=audit" onClick="{{ goContactAudit }}">Book an audit call</a>
+                <a class="btn btn-primary" href="/contact/?topic=audit" onClick="{{ goContactAudit }}">Request an audit call</a>
                 <a class="btn btn-secondary" href="/services/" onClick="{{ goServices }}">How we work</a>
               </div>
               <ul class="hero-note">
@@ -229,7 +229,7 @@
               <h2>Find out what's wrong before you decide what to build.</h2>
               <p class="body-2">Paid review, 1–2 weeks. Prioritised findings report at the end.</p>
             </div>
-            <a class="btn btn-primary" href="/contact/?topic=audit" onClick="{{ goContactAudit }}">Book an audit call</a>
+            <a class="btn btn-primary" href="/contact/?topic=audit" onClick="{{ goContactAudit }}">Request an audit call</a>
           </div>
         </div>
       </section>
@@ -278,7 +278,7 @@
               <h2>Find out what's wrong before you decide what to build.</h2>
               <p>Paid review, 1–2 weeks. Prioritised findings report at the end.</p>
             </div>
-            <a class="btn btn-primary" href="/contact/?topic=audit" onClick="{{ goContactAudit }}">Book an audit call</a>
+            <a class="btn btn-primary" href="/contact/?topic=audit" onClick="{{ goContactAudit }}">Request an audit call</a>
           </div>
         </div>
       </section>
@@ -351,7 +351,7 @@
               <h2>Find out what's wrong before you decide what to build.</h2>
               <p>Paid review, 1–2 weeks. Prioritised findings report at the end.</p>
             </div>
-            <a class="btn btn-primary" href="/contact/?topic=audit" onClick="{{ goContactAudit }}">Book an audit call</a>
+            <a class="btn btn-primary" href="/contact/?topic=audit" onClick="{{ goContactAudit }}">Request an audit call</a>
           </div>
         </div>
       </section>
@@ -389,7 +389,7 @@
               <h2>Find out what's wrong before you decide what to build.</h2>
               <p>Paid review, 1–2 weeks. Prioritised findings report at the end.</p>
             </div>
-            <a class="btn btn-primary" href="/contact/?topic=audit" onClick="{{ goContactAudit }}">Book an audit call</a>
+            <a class="btn btn-primary" href="/contact/?topic=audit" onClick="{{ goContactAudit }}">Request an audit call</a>
           </div>
         </div>
       </section>
@@ -434,7 +434,7 @@
               <h2>Find out what's wrong before you decide what to build.</h2>
               <p>Paid review, 1–2 weeks. Prioritised findings report at the end.</p>
             </div>
-            <a class="btn btn-primary" href="/contact/?topic=audit" onClick="{{ goContactAudit }}">Book an audit call</a>
+            <a class="btn btn-primary" href="/contact/?topic=audit" onClick="{{ goContactAudit }}">Request an audit call</a>
           </div>
         </div>
       </section>
@@ -448,7 +448,7 @@
             <h1>Sounding: the Salesforce org audit</h1>
             <p class="lede">Before you spend more on Salesforce, spend two weeks finding out what's wrong with it. You get a prioritised findings report: what to fix first, and what can wait.</p>
             <div class="actions">
-              <a class="btn btn-primary" href="/contact/?topic=audit" onClick="{{ goContactAudit }}">Book an audit call</a>
+              <a class="btn btn-primary" href="/contact/?topic=audit" onClick="{{ goContactAudit }}">Request an audit call</a>
               <span class="muted small">Paid review, 1–2 weeks. One point of contact from first call to final report.</span>
             </div>
           </div>
@@ -559,7 +559,7 @@
               <h2>Find out what's wrong before you decide what to build.</h2>
               <p>Paid review, 1–2 weeks. Prioritised findings report at the end.</p>
             </div>
-            <a class="btn btn-primary" href="/contact/?topic=audit" onClick="{{ goContactAudit }}">Book an audit call</a>
+            <a class="btn btn-primary" href="/contact/?topic=audit" onClick="{{ goContactAudit }}">Request an audit call</a>
           </div>
         </div>
       </section>
@@ -629,7 +629,7 @@
               <h2>Find out what's wrong before you decide what to build.</h2>
               <p>Paid review, 1–2 weeks. Prioritised findings report at the end.</p>
             </div>
-            <a class="btn btn-primary" href="/contact/?topic=audit" onClick="{{ goContactAudit }}">Book an audit call</a>
+            <a class="btn btn-primary" href="/contact/?topic=audit" onClick="{{ goContactAudit }}">Request an audit call</a>
           </div>
         </div>
       </section>
@@ -792,41 +792,8 @@
 
     <sc-if value="{{ isContactForm }}" hint-placeholder-val="{{ false }}">
       <section data-screen-label="Contact">
-        <sc-if value="{{ showBooking }}" hint-placeholder-val="{{ false }}">
-        <div class="section">
-          <div class="wrap stack stack-6">
-            <div class="stack stack-4">
-              <h1>Book a call</h1>
-              <p class="lede">Pick a time that suits you and we'll send a calendar invite with a Google Meet link. You'll speak directly with the person who'll do the work.</p>
-            </div>
-            <div class="call-options" role="group" aria-label="Type of call">
-              <button type="button" class="call-option" aria-pressed="{{ isAuditCall }}" onClick="{{ pickAuditCall }}"><strong>Audit call</strong><span>30 minutes. Find out if a Sounding org audit is the right first step.</span></button>
-              <button type="button" class="call-option" aria-pressed="{{ isProjectCall }}" onClick="{{ pickProjectCall }}"><strong>Project or AI scoping call</strong><span>45 minutes. For work you already have in mind.</span></button>
-            </div>
-            <sc-if value="{{ isAuditCall }}" hint-placeholder-val="{{ false }}">
-              <div class="booking">
-                <iframe class="booking-frame" title="Choose a time for an audit call" loading="lazy" src="https://calendly.com/phillip-ta-effluence/30min?embed_domain=effluence.com.au&amp;embed_type=Inline&amp;background_color=ffffff&amp;text_color=13213b&amp;primary_color=17716f"></iframe>
-                <p class="form-fine">Calendar not loading? <a href="https://calendly.com/phillip-ta-effluence/30min" target="_blank" rel="noopener">Open it in a new tab</a>.</p>
-              </div>
-            </sc-if>
-            <sc-if value="{{ isProjectCall }}" hint-placeholder-val="{{ false }}">
-              <div class="booking">
-                <iframe class="booking-frame" title="Choose a time for a project or AI scoping call" loading="lazy" src="https://calendly.com/phillip-ta-effluence/project-or-ai-scoping-call?embed_domain=effluence.com.au&amp;embed_type=Inline&amp;background_color=ffffff&amp;text_color=13213b&amp;primary_color=17716f"></iframe>
-                <p class="form-fine">Calendar not loading? <a href="https://calendly.com/phillip-ta-effluence/project-or-ai-scoping-call" target="_blank" rel="noopener">Open it in a new tab</a>.</p>
-              </div>
-            </sc-if>
-          </div>
-        </div>
-        </sc-if>
         <div class="section">
           <div class="wrap contact-grid">
-            <sc-if value="{{ showBooking }}" hint-placeholder-val="{{ false }}">
-            <div class="stack stack-4">
-              <h2>Prefer to write?</h2>
-              <p class="lede">If you're not ready to book, or you're asking about ongoing support, send a few details and we'll reply by email.</p>
-            </div>
-            </sc-if>
-            <sc-if value="{{ showFormOnly }}" hint-placeholder-val="{{ false }}">
             <div class="stack stack-5">
               <h1>Get in touch</h1>
               <p class="lede">Send a few details about your Salesforce environment and what you're trying to do. We'll reply by email to arrange a call.</p>
@@ -836,7 +803,6 @@
                 <li><span><strong>A short call</strong>We talk through your org, and confirm the scope and price before anything starts.</span></li>
               </ol>
             </div>
-            </sc-if>
             <form class="form" onSubmit="{{ handleSubmit }}" action="https://formspree.io/f/mqpznybb" method="POST">
               <div class="form-row">
                 <label class="field"><span class="field-label">Name <span class="req">(required)</span></span>
@@ -885,7 +851,7 @@
   </main>
 
   <sc-if value="{{ showMobileCta }}" hint-placeholder-val="{{ true }}">
-    <div class="mobile-cta"><a class="btn btn-primary" href="/contact/?topic=audit" onClick="{{ goContactAudit }}">Book an audit call</a></div>
+    <div class="mobile-cta"><a class="btn btn-primary" href="/contact/?topic=audit" onClick="{{ goContactAudit }}">Request an audit call</a></div>
   </sc-if>
 
   <footer class="site-footer">
@@ -925,7 +891,7 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
-  state = { page: 'insights', name: '', email: '', company: '', message: '', topic: '', call: 'audit' };
+  state = { page: 'insights', name: '', email: '', company: '', message: '', topic: '' };
 
   pageMeta = {
     home: { title: 'Effluence Consulting | Salesforce Consulting for Financial Services', description: "Salesforce audits, Financial Services Cloud builds and ongoing support for advice, wealth and insurance practices. Effluence Consulting Pty Ltd, Australia." },
@@ -946,24 +912,6 @@ class Component extends DCLogic {
     project: 'A project (Headwater)',
     support: 'Ongoing support (Reservoir)',
     ai: 'AI consulting or Agentforce (Tributary)',
-  };
-
-  // Which Calendly call the contact page opens on. Support enquiries go to the form instead.
-  callForTopic(topic) {
-    if (topic === 'support') return 'none';
-    return topic === 'project' || topic === 'ai' ? 'project' : 'audit';
-  }
-
-  pickCall = (call) => () => this.setState({ call });
-
-  // Calendly reports its content height, so the calendar never needs its own scrollbar.
-  onCalendlyMessage = (e) => {
-    if (e.origin !== 'https://calendly.com' || !e.data || e.data.event !== 'calendly.page_height') return;
-    const height = parseInt(e.data.payload && e.data.payload.height, 10);
-    if (!(height > 300)) return;
-    document.querySelectorAll('.booking-frame').forEach((frame) => {
-      if (frame.contentWindow === e.source) frame.style.height = height + 'px';
-    });
   };
 
   applyMeta() {
@@ -990,23 +938,20 @@ class Component extends DCLogic {
     const t = new URLSearchParams(window.location.search).get('topic');
     const next = {};
     if (initial && initial !== this.state.page) next.page = initial;
-    if (t && this.topics[t]) { next.topic = this.topics[t]; next.call = this.callForTopic(t); }
+    if (t && this.topics[t]) next.topic = this.topics[t];
     if (Object.keys(next).length) this.setState(next);
 
     this.onPopState = (e) => {
       const page = (e.state && e.state.page) || this.pathToPage(window.location.pathname) || 'home';
-      const call = this.callForTopic(new URLSearchParams(window.location.search).get('topic'));
-      if (page !== this.state.page || call !== this.state.call) this.setState({ page, call });
+      if (page !== this.state.page) this.setState({ page });
     };
     window.addEventListener('popstate', this.onPopState);
-    window.addEventListener('message', this.onCalendlyMessage);
     this.applyMeta();
   }
 
   componentDidUpdate() { this.applyMeta(); }
   componentWillUnmount() {
     if (this.onPopState) window.removeEventListener('popstate', this.onPopState);
-    window.removeEventListener('message', this.onCalendlyMessage);
   }
 
   go = (page, topic) => (e) => {
@@ -1015,7 +960,6 @@ class Component extends DCLogic {
     if (navToggle) navToggle.checked = false;
     const next = { page };
     if (topic) next.topic = this.topics[topic];
-    if (page === 'contact') next.call = this.callForTopic(topic);
     this.setState(next);
     window.scrollTo(0, 0);
     const path = (page === 'home' ? '/' : '/' + page + '/') + (topic ? '?topic=' + topic : '');
@@ -1122,9 +1066,6 @@ class Component extends DCLogic {
       isHeadwater: p === 'headwater', isTributary: p === 'tributary', isReservoir: p === 'reservoir', isSounding: p === 'sounding',
       isContactForm: p === 'contact' && !this.state.sent,
       isContactSent: p === 'contact' && !!this.state.sent,
-      showBooking: this.state.call !== 'none', showFormOnly: this.state.call === 'none',
-      isAuditCall: this.state.call === 'audit', isProjectCall: this.state.call === 'project',
-      pickAuditCall: this.pickCall('audit'), pickProjectCall: this.pickCall('project'),
       showMobileCta: p !== 'contact',
       sending: !!this.state.sending, submitError: !!this.state.submitError,
       sendLabel: this.state.sending ? 'Sending…' : 'Send message',

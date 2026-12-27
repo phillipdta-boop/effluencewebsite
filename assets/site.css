@@ -335,17 +335,6 @@ select.input {
 }
 .form-error i { font-size: 20px; margin-top: 1px; }
 .form-fine { font-size: 14px; color: var(--ink-3); }
-.call-options { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); }
-.call-option {
-  display: flex; flex-direction: column; gap: var(--s1); padding: var(--s4) var(--s5); text-align: left; cursor: pointer;
-  font: inherit; color: var(--ink-2); background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius-lg);
-}
-.call-option strong { color: var(--ink); }
-.call-option:hover { border-color: var(--ink-3); }
-.call-option:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
-.call-option[aria-pressed="true"] { background: var(--tint); border-color: var(--teal-ink); box-shadow: inset 0 0 0 1px var(--teal-ink); }
-.booking { display: flex; flex-direction: column; gap: var(--s3); }
-.booking-frame { display: block; width: 100%; height: 760px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); }
 .next-steps { list-style: none; margin: 0; padding: 0; counter-reset: n; display: flex; flex-direction: column; }
 .next-steps li { counter-increment: n; display: grid; grid-template-columns: 32px 1fr; gap: var(--s3); padding: var(--s4) 0; border-bottom: 1px solid var(--line); color: var(--ink-2); }
 .next-steps li::before {
@@ -422,7 +411,7 @@ main > section[data-screen-label] { animation: pageIn 420ms var(--ease-out) both
   body { font-size: 16px; }
   .wrap, .wrap-narrow { padding-inline: var(--s4); }
   .lede { font-size: 18px; }
-  .grid-2, .grid-4, .items-2, .path, .form-row, .call-options { grid-template-columns: 1fr; }
+  .grid-2, .grid-4, .items-2, .path, .form-row { grid-template-columns: 1fr; }
   .path-step { padding-right: 0; }
   .panel, .case, .form { padding: var(--s5); }
   .item { padding: var(--s5); }
