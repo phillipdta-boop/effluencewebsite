@@ -791,8 +791,41 @@
 
     <sc-if value="{{ isContactForm }}" hint-placeholder-val="{{ false }}">
       <section data-screen-label="Contact">
+        <sc-if value="{{ showBooking }}" hint-placeholder-val="{{ false }}">
+        <div class="section">
+          <div class="wrap stack stack-6">
+            <div class="stack stack-4">
+              <h1>Book a call</h1>
+              <p class="lede">Pick a time that suits you and we'll send a calendar invite with a Google Meet link. You'll speak directly with the person who'll do the work.</p>
+            </div>
+            <div class="call-options" role="group" aria-label="Type of call">
+              <button type="button" class="call-option" aria-pressed="{{ isAuditCall }}" onClick="{{ pickAuditCall }}"><strong>Audit call</strong><span>30 minutes. Find out if a Sounding org audit is the right first step.</span></button>
+              <button type="button" class="call-option" aria-pressed="{{ isProjectCall }}" onClick="{{ pickProjectCall }}"><strong>Project or AI scoping call</strong><span>45 minutes. For work you already have in mind.</span></button>
+            </div>
+            <sc-if value="{{ isAuditCall }}" hint-placeholder-val="{{ false }}">
+              <div class="booking">
+                <iframe class="booking-frame" title="Choose a time for an audit call" loading="lazy" src="https://calendly.com/phillip-ta-effluence/30min?embed_domain=effluence.com.au&amp;embed_type=Inline&amp;background_color=ffffff&amp;text_color=13213b&amp;primary_color=17716f"></iframe>
+                <p class="form-fine">Calendar not loading? <a href="https://calendly.com/phillip-ta-effluence/30min" target="_blank" rel="noopener">Open it in a new tab</a>.</p>
+              </div>
+            </sc-if>
+            <sc-if value="{{ isProjectCall }}" hint-placeholder-val="{{ false }}">
+              <div class="booking">
+                <iframe class="booking-frame" title="Choose a time for a project or AI scoping call" loading="lazy" src="https://calendly.com/phillip-ta-effluence/project-or-ai-scoping-call?embed_domain=effluence.com.au&amp;embed_type=Inline&amp;background_color=ffffff&amp;text_color=13213b&amp;primary_color=17716f"></iframe>
+                <p class="form-fine">Calendar not loading? <a href="https://calendly.com/phillip-ta-effluence/project-or-ai-scoping-call" target="_blank" rel="noopener">Open it in a new tab</a>.</p>
+              </div>
+            </sc-if>
+          </div>
+        </div>
+        </sc-if>
         <div class="section">
           <div class="wrap contact-grid">
+            <sc-if value="{{ showBooking }}" hint-placeholder-val="{{ false }}">
+            <div class="stack stack-4">
+              <h2>Prefer to write?</h2>
+              <p class="lede">If you're not ready to book, or you're asking about ongoing support, send a few details and we'll reply by email.</p>
+            </div>
+            </sc-if>
+            <sc-if value="{{ showFormOnly }}" hint-placeholder-val="{{ false }}">
             <div class="stack stack-5">
               <h1>Get in touch</h1>
               <p class="lede">Send a few details about your Salesforce environment and what you're trying to do. We'll reply by email to arrange a call.</p>
@@ -802,6 +835,7 @@
                 <li><span><strong>A short call</strong>We talk through your org, and confirm the scope and price before anything starts.</span></li>
               </ol>
             </div>
+            </sc-if>
             <form class="form" onSubmit="{{ handleSubmit }}" action="https://formspree.io/f/mqpznybb" method="POST">
               <div class="form-row">
                 <label class="field"><span class="field-label">Name <span class="req">(required)</span></span>
@@ -890,7 +924,7 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
-  state = { page: 'services', name: '', email: '', company: '', message: '', topic: '' };
+  state = { page: 'services', name: '', email: '', company: '', message: '', topic: '', call: 'audit' };
 
   pageMeta = {
     home: { title: 'Effluence Consulting | Salesforce Consulting for Financial Services', description: "Salesforce audits, Financial Services Cloud builds and ongoing support for advice, wealth and insurance practices. Effluence Consulting Pty Ltd, Australia." },
@@ -911,6 +945,24 @@ class Component extends DCLogic {
     project: 'A project (Headwater)',
     support: 'Ongoing support (Reservoir)',
     ai: 'AI consulting or Agentforce (Tributary)',
+  };
+
+  // Which Calendly call the contact page opens on. Support enquiries go to the form instead.
+  callForTopic(topic) {
+    if (topic === 'support') return 'none';
+    return topic === 'project' || topic === 'ai' ? 'project' : 'audit';
+  }
+
+  pickCall = (call) => () => this.setState({ call });
+
+  // Calendly reports its content height, so the calendar never needs its own scrollbar.
+  onCalendlyMessage = (e) => {
+    if (e.origin !== 'https://calendly.com' || !e.data || e.data.event !== 'calendly.page_height') return;
+    const height = parseInt(e.data.payload && e.data.payload.height, 10);
+    if (!(height > 300)) return;
+    document.querySelectorAll('.booking-frame').forEach((frame) => {
+      if (frame.contentWindow === e.source) frame.style.height = height + 'px';
+    });
   };
 
   applyMeta() {
@@ -937,20 +989,23 @@ class Component extends DCLogic {
     const t = new URLSearchParams(window.location.search).get('topic');
     const next = {};
     if (initial && initial !== this.state.page) next.page = initial;
-    if (t && this.topics[t]) next.topic = this.topics[t];
+    if (t && this.topics[t]) { next.topic = this.topics[t]; next.call = this.callForTopic(t); }
     if (Object.keys(next).length) this.setState(next);
 
     this.onPopState = (e) => {
       const page = (e.state && e.state.page) || this.pathToPage(window.location.pathname) || 'home';
-      if (page !== this.state.page) this.setState({ page });
+      const call = this.callForTopic(new URLSearchParams(window.location.search).get('topic'));
+      if (page !== this.state.page || call !== this.state.call) this.setState({ page, call });
     };
     window.addEventListener('popstate', this.onPopState);
+    window.addEventListener('message', this.onCalendlyMessage);
     this.applyMeta();
   }
 
   componentDidUpdate() { this.applyMeta(); }
   componentWillUnmount() {
     if (this.onPopState) window.removeEventListener('popstate', this.onPopState);
+    window.removeEventListener('message', this.onCalendlyMessage);
   }
 
   go = (page, topic) => (e) => {
@@ -959,6 +1014,7 @@ class Component extends DCLogic {
     if (navToggle) navToggle.checked = false;
     const next = { page };
     if (topic) next.topic = this.topics[topic];
+    if (page === 'contact') next.call = this.callForTopic(topic);
     this.setState(next);
     window.scrollTo(0, 0);
     const path = (page === 'home' ? '/' : '/' + page + '/') + (topic ? '?topic=' + topic : '');
@@ -1065,6 +1121,9 @@ class Component extends DCLogic {
       isHeadwater: p === 'headwater', isTributary: p === 'tributary', isReservoir: p === 'reservoir', isSounding: p === 'sounding',
       isContactForm: p === 'contact' && !this.state.sent,
       isContactSent: p === 'contact' && !!this.state.sent,
+      showBooking: this.state.call !== 'none', showFormOnly: this.state.call === 'none',
+      isAuditCall: this.state.call === 'audit', isProjectCall: this.state.call === 'project',
+      pickAuditCall: this.pickCall('audit'), pickProjectCall: this.pickCall('project'),
       showMobileCta: p !== 'contact',
       sending: !!this.state.sending, submitError: !!this.state.submitError,
       sendLabel: this.state.sending ? 'Sending…' : 'Send message',
